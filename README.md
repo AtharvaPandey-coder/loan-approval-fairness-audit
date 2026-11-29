@@ -92,10 +92,9 @@ Python, pandas, numpy, scikit-learn, PyTorch, fairlearn, matplotlib, seaborn, St
 
 ```
 loan-approval-fairness-audit/
-├── adult.csv          # dataset
+├── adult
 ├── project.ipynb      # exploration, training and fairness audit
 ├── app.py             # Streamlit dashboard
-├── results.csv        # saved results (created by the notebook)
 └── README.md
 ```
 
