@@ -50,8 +50,8 @@ Important: this dataset predicts income, not real loan approval. In this project
 ## Project plan
 
 - [x] Download the dataset and load it
-- [ ] Explore the data (EDA)
-- [ ] Clean the data (handle `?`, check the effect of dropping rows on the male/female balance)
+- [x] Explore the data (EDA)
+- [x] Clean the data (handle `?`, check the effect of dropping rows on the male/female balance)
 - [ ] Encode and scale features
 - [ ] Train the ANN with `Dataset` and `DataLoader`
 - [ ] Train the baselines (Logistic Regression, Gradient Boosting)
