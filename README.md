@@ -46,12 +46,36 @@ Important: this dataset predicts income, not real loan approval. In this project
 - About 24 exact duplicate rows were removed to avoid the same record appearing in both the training and test sets.
 - The classes are imbalanced: far more people earn `<=50K` than `>50K`.
 - Men and women are not equally represented, and their approval rates differ in the raw data. This is what the fairness audit examines.
+## Key findings from EDA
+
+1. **Far fewer women than men in the data.** About 10,800 rows are female and 21,800 are male, so men make up about two thirds of the data. The model sees about twice as many male examples.
+
+2. **Large income gap between men and women in the raw data.** About 31% of men and about 11% of women earn more than $50K, a gap of about 20 percentage points. This gap exists before any model is trained, and the model will learn it. It is the gap the fairness audit measures.
+
+3. **Workclass.**
+   - Most people work in the `Private` sector (about 22,600 rows). `Without-pay` and `Never-worked` have almost no rows, so their rates are not reliable.
+   - `Self-emp-inc` has the highest share earning >50K (about 55%), followed by `Federal-gov` (about 39%).
+   - `Unknown` workclass has a low share (about 10%). This supports keeping `Unknown` as its own category instead of filling it with the most common value.
+
+4. **Native country.** Among the 10 most common countries, India (about 40%) has the highest share earning >50K and Mexico (about 5%) the lowest. Countries with fewer rows have long error bars, so their differences should be treated with caution.
+
+5. **Age.** The average age is about 37 for people earning <=50K and about 44 for people earning >50K. Age is a useful feature, but it cannot decide income on its own.
+
+6. **Working hours by sex.** Women work fewer hours on average (about 36 hours per week vs. about 42 for men). The middle half of women work about 30 to 40 hours, and the middle half of men about 40 to 48. Both groups have many outliers at the low and high ends. Because hours worked is related to income, this feature difference explains part of the income gap. Fairness metrics measure the total gap and do not separate the explained part from the unfair part.
+
+7. **Correlation between number columns.**
+   - `education_num` has the strongest correlation with `income` (0.34), followed by `age` (0.23), `hours_per_week` (0.23) and `capital_gain` (0.22).
+   - `fnlwgt` has almost no correlation with `income` (-0.01), which confirms that it can be dropped.
+   - The number columns are only weakly correlated with each other (highest about 0.15), so no single column decides income and the model needs many features together.
+
+8. **Class balance.** About 24% of people earn more than $50K, so the data is imbalanced. Accuracy alone can mislead, because a model that always predicts `<=50K` already scores about 76%.
+
 
 ## Project plan
 
 - [x] Download the dataset and load it
-- [ ] Explore the data (EDA)
-- [ ] Clean the data (handle `?`, check the effect of dropping rows on the male/female balance)
+- [x] Explore the data (EDA)
+- [x] Clean the data (handle `?`, check the effect of dropping rows on the male/female balance)
 - [ ] Encode and scale features
 - [ ] Train the ANN with `Dataset` and `DataLoader`
 - [ ] Train the baselines (Logistic Regression, Gradient Boosting)
@@ -68,10 +92,8 @@ Python, pandas, numpy, scikit-learn, PyTorch, fairlearn, matplotlib, seaborn, St
 
 ```
 loan-approval-fairness-audit/
-├── adult.csv          # dataset
 ├── project.ipynb      # exploration, training and fairness audit
 ├── app.py             # Streamlit dashboard
-├── results.csv        # saved results (created by the notebook)
 └── README.md
 ```
 
