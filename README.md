@@ -2,7 +2,7 @@
 
 A PyTorch neural network (ANN) that predicts whether a person earns more than $50K (used as a stand-in for loan approval), then checks whether the model treats men and women differently and reduces that gap.
 
-> **Status:** In progress. Currently at the making dataset and dataloader class.
+> **Status:** In progress. Data preprocessing, Dataset/DataLoader, ANN architecture, loss function and optimizer are completed. Next: training loop and accuracy evaluation.
 
 ## Project goal
 
@@ -46,6 +46,7 @@ Important: this dataset predicts income, not real loan approval. In this project
 - About 24 exact duplicate rows were removed to avoid the same record appearing in both the training and test sets.
 - The classes are imbalanced: far more people earn `<=50K` than `>50K`.
 - Men and women are not equally represented, and their approval rates differ in the raw data. This is what the fairness audit examines.
+
 ## Key findings from EDA
 
 1. **Far fewer women than men in the data.** About 10,800 rows are female and 21,800 are male, so men make up about two thirds of the data. The model sees about twice as many male examples.
@@ -70,19 +71,41 @@ Important: this dataset predicts income, not real loan approval. In this project
 
 8. **Class balance.** About 24% of people earn more than $50K, so the data is imbalanced. Accuracy alone can mislead, because a model that always predicts `<=50K` already scores about 76%.
 
-
 ## Project plan
 
 - [x] Download the dataset and load it
 - [x] Explore the data (EDA)
 - [x] Clean the data (handle `?`, check the effect of dropping rows on the male/female balance)
-- [ ] Encode and scale features
-- [ ] Train the ANN with `Dataset` and `DataLoader`
+- [x] Encode and scale features
+- [x] Create PyTorch Dataset and DataLoader classes
+- [x] Define ANN architecture (input layer, hidden layers and output layer)
+- [x] Define loss function and optimizer
+- [ ] Implement the training loop
+- [ ] Evaluate ANN performance (accuracy and other classification metrics)
 - [ ] Train the baselines (Logistic Regression, Gradient Boosting)
 - [ ] Audit fairness by gender
 - [ ] Reduce bias and re-measure
 - [ ] Build the Streamlit dashboard
 - [ ] Write the final results and limitations
+
+## Current progress
+
+**Completed today:**
+- Train-test split.
+- One-hot encoding of categorical features.
+- Standard scaling of numerical features.
+- Converted preprocessed data into PyTorch tensors.
+- Created custom `Dataset` class.
+- Created training and testing `DataLoader`.
+- Defined ANN architecture using `nn.Module` and `nn.Sequential`.
+- Defined input and output dimensions.
+- Selected loss function and optimizer.
+
+**Next session:**
+- Implement the training loop.
+- Track training loss across epochs.
+- Calculate model accuracy on the test dataset.
+- Evaluate the model's initial performance.
 
 ## Tech stack
 
