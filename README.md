@@ -2,7 +2,7 @@
 
 A PyTorch neural network (ANN) that predicts whether a person earns more than $50K (used as a stand-in for loan approval), then checks whether the model treats men and women differently and reduces that gap.
 
-> **Status:** In progress. Currently at the data exploration and cleaning stage.
+> **Status:** In progress. Currently at the making dataset and dataloader class.
 
 ## Project goal
 
